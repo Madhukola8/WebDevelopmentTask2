@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Tasks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav button {
+            padding: 12px 24px;
+            background: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #667eea;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .nav button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        /* Task 1: Contact Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.invalid input,
+        .form-group.invalid textarea {
+            border-color: #e74c3c;
+        }
+
+        .form-group.invalid .error {
+            display: block;
+        }
+
+        .form-group.valid input,
+        .form-group.valid textarea {
+            border-color: #27ae60;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* Task 3: Responsive Layout Styles */
+        .responsive-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+            min-height: 400px;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .sidebar li:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .grid-item:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .responsive-layout {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .nav button {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+        }
+
+        /* Task 4: Todo List / Gallery Styles */
+        .task-input-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .task-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .add-btn {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .todo-list {
+            list-style: none;
+        }
+
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .todo-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .todo-item.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        .todo-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .complete-btn,
+        .delete-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .complete-btn {
+            background: #27ae60;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .complete-btn:hover,
+        .delete-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            animation: zoomIn 0.5s;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-remove {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .gallery-remove:hover {
+            background: #c0392b;
+            transform: rotate(90deg);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 18px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .file-input-label {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .file-input-label:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Intermediate Web Development Tasks</h1>
+        
+        <nav class="nav">
+            <button class="active" onclick="showSection(0)">📝 Contact Form</button>
+            <button onclick="showSection(1)">📱 Responsive Layout</button>
+            <button onclick="showSection(2)">✅ Todo List</button>
+            <button onclick="showSection(3)">🖼️ Image Gallery</button>
+        </nav>
+
+        <!-- Task 1: Contact Form -->
+        <div class="section active">
+            <h2>Task 1: Contact Form with Validation</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" placeholder="Enter your full name" required>
+                    <span class="error">Please enter your name (at least 2 characters)</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="your.email@example.com" required>
+                    <span class="error">Please enter a valid email address</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                    <span class="error">Please enter a valid phone number</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" placeholder="Write your message here..." required></textarea>
+                    <span class="error">Please enter a message (at least 10 characters)</span>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+                <div class="success-message" id="successMessage">
+                    ✅ Thank you! Your message has been sent successfully!
+                </div>
+            </form>
+        </div>
+
+        <!-- Task 3: Responsive Layout -->
+        <div class="section">
+            <h2>Task 3: Responsive Layout with Flexbox & Grid</h2>
+            <div class="responsive-layout">
+                <aside class="sidebar">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li>🏠 Home</li>
+                        <li>👤 About</li>
+                        <li>💼 Services</li>
+                        <li>📧 Contact</li>
+                        <li>📱 Portfolio</li>
+                    </ul>
+                </aside>
+                <main>
+                    <div class="content-grid">
+                        <div class="grid-item">
+                            <h3>Feature 1</h3>
+                            <p>Responsive Design</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>Feature 2</h3>
+                            <p>Modern Layout</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>Feature 3</h3>
+                            <p>CSS Grid</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>Feature 4</h3>
+                            <p>Flexbox</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>Feature 5</h3>
+                            <p>Media Queries</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>Feature 6</h3>
+                            <p>Mobile First</p>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Task 4: Todo List -->
+        <div class="section">
+            <h2>Task 4a: Dynamic To-Do List</h2>
+            <div class="task-input-area">
+                <input type="text" class="task-input" id="todoInput" placeholder="Enter a new task...">
+                <button class="add-btn" onclick="addTodo()">➕ Add Task</button>
+            </div>
+            <ul class="todo-list" id="todoList">
+                <li class="empty-state">No tasks yet. Add one above! 📝</li>
+            </ul>
+        </div>
+
+        <!-- Task 4: Image Gallery -->
+        <div class="section">
+            <h2>Task 4b: Dynamic Image Gallery</h2>
+            <div class="task-input-area">
+                <div class="file-input-wrapper">
+                    <label for="imageInput" class="file-input-label">📁 Choose Images</label>
+                    <input type="file" id="imageInput" accept="image/*" multiple onchange="addImages(event)">
+                </div>
+            </div>
+            <div class="gallery" id="gallery">
+                <div class="empty-state">No images yet. Add some above! 🖼️</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation between sections
+        function showSection(index) {
+            const sections = document.querySelectorAll('.section');
+            const buttons = document.querySelectorAll('.nav button');
+            
+            sections.forEach(s => s.classList.remove('active'));
+            buttons.forEach(b => b.classList.remove('active'));
+            
+            sections[index].classList.add('active');
+            buttons[index].classList.add('active');
+        }
+
+        // Task 2: Form Validation
+        const form = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const messageInput = document.getElementById('message');
+        const successMessage = document.getElementById('successMessage');
+
+        function validateName(name) {
+            return name.trim().length >= 2;
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePhone(phone) {
+            if (phone.trim() === '') return true;
+            const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+            return phoneRegex.test(phone) && phone.replace(/\D/g, '').length >= 10;
+        }
+
+        function validateMessage(message) {
+            return message.trim().length >= 10;
+        }
+
+        function validateField(input, validator) {
+            const formGroup = input.parentElement;
+            const isValid = validator(input.value);
+            
+            formGroup.classList.remove('valid', 'invalid');
+            formGroup.classList.add(isValid ? 'valid' : 'invalid');
+            
+            return isValid;
+        }
+
+        nameInput.addEventListener('blur', () => validateField(nameInput, validateName));
+        emailInput.addEventListener('blur', () => validateField(emailInput, validateEmail));
+        phoneInput.addEventListener('blur', () => validateField(phoneInput, validatePhone));
+        messageInput.addEventListener('blur', () => validateField(messageInput, validateMessage));
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const isNameValid = validateField(nameInput, validateName);
+            const isEmailValid = validateField(emailInput, validateEmail);
+            const isPhoneValid = validateField(phoneInput, validatePhone);
+            const isMessageValid = validateField(messageInput, validateMessage);
+            
+            if (isNameValid && isEmailValid && isPhoneValid && isMessageValid) {
+                successMessage.style.display = 'block';
+                form.reset();
+                
+                document.querySelectorAll('.form-group').forEach(group => {
+                    group.classList.remove('valid', 'invalid');
+                });
+                
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            }
+        });
+
+        // Task 4a: Todo List
+        let todos = [];
+
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+            
+            if (text === '') {
+                alert('Please enter a task!');
+                return;
+            }
+            
+            const todo = {
+                id: Date.now(),
+                text: text,
+                completed: false
+            };
+            
+            todos.push(todo);
+            input.value = '';
+            renderTodos();
+        }
+
+        function toggleTodo(id) {
+            todos = todos.map(todo => 
+                todo.id === id ? { ...todo, completed: !todo.completed } : todo
+            );
+            renderTodos();
+        }
+
+        function deleteTodo(id) {
+            todos = todos.filter(todo => todo.id !== id);
+            renderTodos();
+        }
+
+        function renderTodos() {
+            const list = document.getElementById('todoList');
+            
+            if (todos.length === 0) {
+                list.innerHTML = '<li class="empty-state">No tasks yet. Add one above! 📝</li>';
+                return;
+            }
+            
+            list.innerHTML = todos.map(todo => `
+                <li class="todo-item ${todo.completed ? 'completed' : ''}">
+                    <span>${todo.text}</span>
+                    <div class="todo-actions">
+                        <button class="complete-btn" onclick="toggleTodo(${todo.id})">
+                            ${todo.completed ? '↩️' : '✓'}
+                        </button>
+                        <button class="delete-btn" onclick="deleteTodo(${todo.id})">🗑️</button>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        document.getElementById('todoInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addTodo();
+            }
+        });
+
+        // Task 4b: Image Gallery
+        let images = [];
+
+        function addImages(event) {
+            const files = Array.from(event.target.files);
+            
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = (e) => {
+                        const image = {
+                            id: Date.now() + Math.random(),
+                            url: e.target.result,
+                            name: file.name
+                        };
+                        images.push(image);
+                        renderGallery();
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            event.target.value = '';
+        }
+
+        function removeImage(id) {
+            images = images.filter(img => img.id !== id);
+            renderGallery();
+        }
+
+        function renderGallery() {
+            const gallery = document.getElementById('gallery');
+            
+            if (images.length === 0) {
+                gallery.innerHTML = '<div class="empty-state">No images yet. Add some above! 🖼️</div>';
+                return;
+            }
+            
+            gallery.innerHTML = images.map(img => `
+                <div class="gallery-item">
+                    <img src="${img.url}" alt="${img.name}">
+                    <button class="gallery-remove" onclick="removeImage(${img.id})">×</button>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
